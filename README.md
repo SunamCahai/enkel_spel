@@ -1,2 +1,2 @@
 # enkel_spel
-bara spel
+A console javascript rock,scissors,paper game.
