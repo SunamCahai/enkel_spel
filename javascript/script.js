@@ -48,22 +48,31 @@ const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice(3);
 
 
-function playGame() {                                 //Call one round func 6 times
+const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+async function playGame() {                                                    //Run 6 rounds
     humanScore = 0;
     computerScore = 0;
-    for (let i=0; i < 5; i++) {
-         console.log(`--- Round ${i + 1} ---`);
+    const display = document.querySelector(".meow");
+
+    for (let i = 0; i < 5; i++) {
         const humanSelection = getHumanChoice();
         const computerSelection = getComputerChoice(3);
-        console.log(playRound(humanSelection, computerSelection));
-        console.log(`Score: Human ${humanScore} - Computer ${computerScore}`);
+        
+        const roundResult = playRound(humanSelection, computerSelection);
+        
+        display.innerText = `Round ${i + 1}: ${roundResult}\nScore: ${humanScore}:${computerScore}`;
+        
+        await sleep(2000); 
     }
+
     if (humanScore > computerScore) {
-        console.log("CONGRATULATIONS! You won the game!");
+        display.innerText = " YOU WON THE GAME! Here take your 💰";
     } else if (humanScore < computerScore) {
-        console.log("GAME OVER! Computer won.");
+        display.innerText = "GAME OVER! 😮";
     } else {
-        console.log("It's a tie game!");
+        display.innerText = "IT'S A TIE!  🗿 ";
     }
 }
+
 playGame();         //Run the game
