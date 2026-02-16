@@ -1,4 +1,3 @@
-console.log("Choose your move by writing rock, paper or scissors"); // Instruction for Player
 
 //Score variables
 let humanScore = 0;
@@ -44,35 +43,27 @@ function playRound(humanChoice, computerChoice) {       //Play One round
 
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice(3);
+const button1 = document.querySelector(".btn");
+const button2 = document.querySelector(".sbtn");
+const button3 = document.querySelector(".tbtn");
 
+const res = document.querySelector('div.results');
+const counter = 0;
 
-const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-
-async function playGame() {                                                    //Run 6 rounds
-    humanScore = 0;
-    computerScore = 0;
-    const display = document.querySelector(".meow");
-
-    for (let i = 0; i < 5; i++) {
-        const humanSelection = getHumanChoice();
+function callplayRound(choice) {                         //Calls playRound after each click
+    if (humanScore < 5 && computerScore < 5) {
+        const humanSelection = choice;
         const computerSelection = getComputerChoice(3);
-        
-        const roundResult = playRound(humanSelection, computerSelection);
-        
-        display.innerText = `Round ${i + 1}: ${roundResult}\nScore: ${humanScore}:${computerScore}`;
-        
-        await sleep(2000); 
-    }
-
-    if (humanScore > computerScore) {
-        display.innerText = " YOU WON THE GAME! Here take your 💰";
-    } else if (humanScore < computerScore) {
-        display.innerText = "GAME OVER! 😮";
-    } else {
-        display.innerText = "IT'S A TIE!  🗿 ";
-    }
+        const result = playRound(humanSelection, computerSelection);
+        const score = ` | Score: Human ${humanScore} - Computer ${computerScore}`;
+        res.textContent = result + score; 
+    } else if (humanScore == 5) {
+        res.textContent = "🏆Human WIN!🏆";
+    } else if (computerScore == 5) {
+        res.textContent = "😱Computer WIN!😱";
+    } else res.textContent = "🗿TIER🗿";
 }
 
-playGame();         //Run the game
+button1.addEventListener('click', () => callplayRound('rock'));
+button2.addEventListener('click', () => callplayRound('paper'));
+button3.addEventListener('click', () => callplayRound('scissors'));
